@@ -60,7 +60,9 @@
     "sdkAbiRange": "^2",
     "devFixtures": "cinatra/dev-fixtures.json",
     "consumes": [],
-    "mcpPrimitivePrefixes": ["google_calendar_"]
+    "mcpPrimitivePrefixes": ["google_calendar_"],
+    "connectionKeys": ["googleCalendar"],
+    "uiSurface": "bundled-react"
   },
   "scripts": {
     "test": "vitest",
