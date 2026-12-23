@@ -4,23 +4,24 @@
  * a SECOND owner of the same mutation, on the older connector-config store and
  * around that connector's own gate, so its absence is pinned.
  *
+ * The test imports the setup-actions module and reads the names it really
+ * exports. Every form of export counts, and a comment does not.
+ *
  * Where it runs: this repository's own CI skips its tests (it declares host
  * packages as optional peers), and the host's extension suites run them at the
  * commit the host pins.
  */
-import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { describe, expect, it, vi } from "vitest";
 
-const SOURCE = readFileSync(
-  join(dirname(fileURLToPath(import.meta.url)), "..", "setup-actions.ts"),
-  "utf-8",
-);
+vi.mock("next/navigation", () => ({ redirect: () => {} }));
+
+import * as setupActions from "../setup-actions";
 
 describe("google-calendar setup actions", () => {
-  it("google-calendar-connector no longer ships the appointment-schedule action", () => {
-    expect(SOURCE.includes("addGoogleCalendarAppointmentScheduleAction")).toBe(false);
-    expect(/export async function \w*Appointment\w*/.test(SOURCE)).toBe(false);
+  it("export no appointment-schedule action", () => {
+    const names = Object.keys(setupActions);
+    // The module really loaded, so an empty match below means something.
+    expect(names).toContain("disconnectGoogleCalendarConnectionAction");
+    expect(names.filter((name) => /appointment/i.test(name))).toEqual([]);
   });
 });
