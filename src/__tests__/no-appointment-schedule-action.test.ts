@@ -22,6 +22,7 @@ describe("google-calendar setup actions", () => {
     const names = Object.keys(setupActions);
     // The module really loaded, so an empty match below means something.
     expect(names).toContain("disconnectGoogleCalendarConnectionAction");
-    expect(names.filter((name) => /appointment/i.test(name))).toEqual([]);
+    // The owning connector calls the action `addSchedule`, so either word counts.
+    expect(names.filter((name) => /appointment|schedule/i.test(name))).toEqual([]);
   });
 });
