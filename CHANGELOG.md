@@ -25,6 +25,7 @@ project's merged pull request and release-tag history.
 
 ## Unreleased
 
+- Changed: `cinatra/logo.svg` is now the current Google Calendar mark.
 - ci: adopt source-leak-gate (#1)
 - ci: adopt source-leak-gate (#2)
 - chore: add .gitignore (#3)
