@@ -5,6 +5,7 @@ Google Calendar connector for Cinatra. Lets a workspace member connect their Goo
 ## Works with
 
 - Cinatra (connector kind: `connector`)
+- `@cinatra-ai/google-oauth-connector` (required: holds the shared Google client that every account connection uses)
 - `@cinatra-ai/google-appointment-schedules-connector` — the dependent connector that stores and surfaces users' appointment-schedule booking links, reusing this connector's account connection
 
 ## Capabilities
