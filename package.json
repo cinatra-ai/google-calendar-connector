@@ -50,7 +50,18 @@
     },
     "displayName": "Google Calendar",
     "logo": "./cinatra/logo.svg",
-    "dependencies": [],
+    "dependencies": [
+      {
+        "packageName": "@cinatra-ai/google-oauth-connector",
+        "kind": "connector",
+        "edgeType": "runtime",
+        "requirement": "required",
+        "versionConstraint": {
+          "kind": "semver-range",
+          "range": "^0.1.0"
+        }
+      }
+    ],
     "serverEntry": "./register",
     "requestedHostPorts": [
       "authSession",
